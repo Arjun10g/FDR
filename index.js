@@ -1,23 +1,4 @@
 (() => {
-  // Register the plugin
-  gsap.registerPlugin(Draggable, ScrollTrigger);
-
-  // Make the player draggable
-  Draggable.create(".player", {
-    type: "x,y",        // can drag in both directions
-    edgeResistance: 0.9,
-    inertia: true,      // continues moving when released
-    bounds: window,     // keep it inside viewport
-  });
-
-  // Optional: tie position/animations to scroll
-  ScrollTrigger.create({
-    trigger: ".player",
-    start: "top top",
-    end: "bottom bottom",
-    onEnter: () => gsap.to(".player", { scale: 1.1, duration: 0.3 }),
-    onLeaveBack: () => gsap.to(".player", { scale: 1, duration: 0.3 })
-  });
   // ========= CONFIG =========
   // Backgrounds per index (0 -> back.png, 1 -> back2.png, etc.)
   const BACKS   = ["back.png", "back.png", "back.png"]; // add more or fewer as desired
